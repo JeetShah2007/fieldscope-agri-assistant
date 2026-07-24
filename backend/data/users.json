@@ -1,0 +1,10 @@
+[
+  {
+    "id": "4df626ea-2597-4baa-bf68-d59da4765c9c",
+    "name": "Jeet Shah",
+    "email": "jeetshah007ind@gmail.com",
+    "passwordHash": "$2a$10$llUqVDqhS6TyeBvx/SNUcuoH35IAaPyYXy/gYn5cpU747Tqa3SlGe",
+    "role": "farmer",
+    "createdAt": "2026-07-22T11:28:53.787Z"
+  }
+]
