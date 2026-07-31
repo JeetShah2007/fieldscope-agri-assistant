@@ -45,9 +45,11 @@ router.post("/", authenticate, upload.single("image"), async (req, res) => {
       disease: prediction.disease,
       diseaseType: prediction.disease_type,
       confidence: prediction.confidence,
+      symptoms: prediction.symptoms,
       medicine: prediction.medicine,
       fertilizer: prediction.fertilizer,
       prevention: prediction.prevention,
+      products: prediction.products || [],
       explanation,
       top5: prediction.top5,
       createdAt: new Date().toISOString(),
@@ -71,6 +73,14 @@ router.get("/history", authenticate, (req, res) => {
     .filter((d) => d.userId === req.user.id)
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   res.json(mine);
+});
+
+// DELETE /api/diagnose/history - clears only the current user's own records
+router.delete("/history", authenticate, (req, res) => {
+  const diagnoses = readData("diagnoses.json");
+  const remaining = diagnoses.filter((d) => d.userId !== req.user.id);
+  writeData("diagnoses.json", remaining);
+  res.json({ cleared: diagnoses.length - remaining.length });
 });
 
 module.exports = router;

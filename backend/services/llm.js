@@ -60,12 +60,16 @@ function formatFallbackExplanation(prediction) {
     ? `Good news — this ${prediction.crop} leaf looks healthy. The model is ${confPct}% confident.`
     : `This ${prediction.crop} leaf shows signs of ${prediction.disease} (${prediction.disease_type}). The model is ${confPct}% confident.`;
 
-  return [
-    `Diagnosis: ${diagnosisLine}`,
+  const sections = [`Diagnosis: ${diagnosisLine}`];
+  if (prediction.symptoms) {
+    sections.push(`Symptoms: ${prediction.symptoms}`);
+  }
+  sections.push(
     `Medicine: ${prediction.medicine}`,
     `Fertilizer: ${prediction.fertilizer}`,
-    `Prevention: ${prediction.prevention}`,
-  ].join("\n\n");
+    `Prevention: ${prediction.prevention}`
+  );
+  return sections.join("\n\n");
 }
 
 function ruleBasedChatReply(history, diagnosisContext) {
@@ -141,19 +145,20 @@ async function explainDiagnosis(prediction) {
   const system = `You are an agricultural assistant helping farmers understand a leaf disease
 diagnosis from a computer vision model. Be clear, practical, and encouraging. Use plain
 language, avoid jargon where possible, and keep the response focused and actionable.
-Structure your answer with short sections: Diagnosis, Medicine, Fertilizer, Prevention.
+Structure your answer with short sections: Diagnosis, Symptoms, Medicine, Fertilizer, Prevention.
 Ground your answer in the data provided; do not invent chemical names or doses beyond
 what's given, but you may explain them in friendlier terms.`;
 
   const userMessage = `Crop: ${prediction.crop}
 Detected condition: ${prediction.disease} (${prediction.disease_type})
 Model confidence: ${(prediction.confidence * 100).toFixed(1)}%
+Observed symptoms: ${prediction.symptoms || "not provided"}
 Suggested medicine: ${prediction.medicine}
 Suggested fertilizer: ${prediction.fertilizer}
 Suggested prevention: ${prediction.prevention}
 
 Write a short, farmer-friendly explanation of this diagnosis using the sections
-Diagnosis, Medicine, Fertilizer, and Prevention.`;
+Diagnosis, Symptoms, Medicine, Fertilizer, and Prevention.`;
 
   try {
     return await callClaude([{ role: "user", content: userMessage }], system);
