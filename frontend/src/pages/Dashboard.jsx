@@ -1,27 +1,38 @@
 import { useState, useRef } from "react";
 import { diagnoseApi } from "../api/client";
+import { useDiagnosis } from "../context/DiagnosisContext";
 import ConfidenceGauge from "../components/ConfidenceGauge";
 import ChatPanel from "../components/ChatPanel";
 import WeatherWidget from "../components/WeatherWidget";
 import StatsOverview from "../components/StatsOverview";
 import TipsCard from "../components/TipsCard";
+import Glossify from "../components/Glossary";
+import ProductList from "../components/ProductCard";
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 
 export default function Dashboard() {
-  const [preview, setPreview] = useState(null);
-  const [result, setResult] = useState(null);
+  const { preview, result, setDiagnosis, clear } = useDiagnosis();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const fileInputRef = useRef(null);
 
   async function handleFile(file) {
     if (!file) return;
-    setPreview(URL.createObjectURL(file));
-    setResult(null);
     setError("");
+    const dataUrl = await fileToDataUrl(file);
+    setDiagnosis(dataUrl, null);
     setLoading(true);
     try {
       const data = await diagnoseApi.upload(file);
-      setResult(data);
+      setDiagnosis(dataUrl, data);
     } catch (err) {
       setError(
         err.response?.data?.error ||
@@ -37,16 +48,33 @@ export default function Dashboard() {
     handleFile(e.dataTransfer.files?.[0]);
   }
 
+  function handleClear() {
+    clear();
+    setError("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
   const isHealthy = result?.disease?.toLowerCase() === "healthy";
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-10">
-      <div className="mb-8">
-        <h1 className="font-display text-2xl font-semibold text-moss-900">Diagnose a leaf</h1>
-        <p className="text-soil-500 text-sm mt-1">
-          Upload a photo of a leaf and FieldScope will identify the disease, suggest treatment,
-          and let you ask follow-up questions.
-        </p>
+      <div className="mb-8 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl font-semibold text-moss-900">Diagnose a leaf</h1>
+          <p className="text-soil-500 text-sm mt-1">
+            Upload a photo of a leaf and FieldScope will identify the disease, suggest treatment,
+            and let you ask follow-up questions. Your result stays here until you clear it, even
+            if you switch tabs.
+          </p>
+        </div>
+        {(preview || result) && (
+          <button
+            onClick={handleClear}
+            className="shrink-0 text-sm px-3 py-1.5 rounded-card border border-soil-300 text-soil-700 hover:bg-soil-300/20 transition-colors"
+          >
+            Clear
+          </button>
+        )}
       </div>
 
       <StatsOverview />
@@ -103,6 +131,15 @@ export default function Dashboard() {
                 <ConfidenceGauge confidence={result.confidence} healthy={isHealthy} />
               </div>
 
+              {result.symptoms && (
+                <p className="text-sm text-soil-700 leading-relaxed mb-4">
+                  <span className="text-xs uppercase tracking-wide text-soil-500 block mb-1">
+                    What to look for
+                  </span>
+                  <Glossify text={result.symptoms} />
+                </p>
+              )}
+
               {!isHealthy && (
                 <div className="grid sm:grid-cols-3 gap-4 mb-4">
                   <InfoBlock label="Medicine" text={result.medicine} accent="clay" />
@@ -113,9 +150,11 @@ export default function Dashboard() {
 
               <div className="border-t border-soil-300/40 pt-4">
                 <p className="text-sm text-soil-700 leading-relaxed whitespace-pre-line">
-                  {result.explanation}
+                  <Glossify text={result.explanation} />
                 </p>
               </div>
+
+              <ProductList products={result.products} />
             </div>
           )}
         </div>
@@ -138,7 +177,9 @@ function InfoBlock({ label, text, accent }) {
   return (
     <div className={`rounded-card border p-3 ${accentClasses[accent]}`}>
       <p className="text-xs uppercase tracking-wide text-soil-500 mb-1">{label}</p>
-      <p className="text-sm text-soil-900">{text}</p>
+      <p className="text-sm text-soil-900">
+        <Glossify text={text} />
+      </p>
     </div>
   );
 }

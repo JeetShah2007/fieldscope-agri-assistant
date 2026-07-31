@@ -5,6 +5,7 @@ export default function History() {
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [clearing, setClearing] = useState(false);
 
   useEffect(() => {
     diagnoseApi
@@ -14,12 +15,41 @@ export default function History() {
       .finally(() => setLoading(false));
   }, []);
 
+  async function handleClearHistory() {
+    const confirmed = window.confirm(
+      "This will permanently delete all your past diagnoses. This can't be undone. Continue?"
+    );
+    if (!confirmed) return;
+
+    setClearing(true);
+    setError("");
+    try {
+      await diagnoseApi.clearHistory();
+      setRecords([]);
+    } catch (err) {
+      setError("Could not clear history. Please try again.");
+    } finally {
+      setClearing(false);
+    }
+  }
+
   return (
     <div className="max-w-5xl mx-auto px-6 py-10">
-      <h1 className="font-display text-2xl font-semibold text-moss-900 mb-6">Diagnosis history</h1>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="font-display text-2xl font-semibold text-moss-900">Diagnosis history</h1>
+        {records.length > 0 && (
+          <button
+            onClick={handleClearHistory}
+            disabled={clearing}
+            className="text-sm px-3 py-1.5 rounded-card border border-clay-500/40 text-clay-700 hover:bg-clay-100 transition-colors disabled:opacity-60"
+          >
+            {clearing ? "Clearing..." : "Clear history"}
+          </button>
+        )}
+      </div>
 
       {loading && <p className="text-soil-500 text-sm">Loading...</p>}
-      {error && <p className="text-clay-700 text-sm">{error}</p>}
+      {error && <p className="text-clay-700 text-sm mb-4">{error}</p>}
       {!loading && records.length === 0 && (
         <p className="text-soil-500 text-sm">No diagnoses yet. Upload a leaf photo to get started.</p>
       )}

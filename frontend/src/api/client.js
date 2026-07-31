@@ -26,6 +26,7 @@ export const diagnoseApi = {
       .then((r) => r.data);
   },
   history: () => api.get("/diagnose/history").then((r) => r.data),
+  clearHistory: () => api.delete("/diagnose/history").then((r) => r.data),
 };
 
 export const chatApi = {

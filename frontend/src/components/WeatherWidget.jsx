@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { weatherApi } from "../api/client";
+import Glossify from "./Glossary";
 
 const RISK_STYLES = {
   high: "bg-clay-100 text-clay-700",
@@ -7,11 +8,18 @@ const RISK_STYLES = {
   low: "bg-moss-50 text-moss-700",
 };
 
+const RISK_EXPLAINER = {
+  high: "Warm + wet conditions - fungal spores spread fast. Consider a preventive spray before this day.",
+  moderate: "Some rain or humidity - keep an eye on your crop, especially any leaves already showing spots.",
+  low: "Drier or cooler conditions - lower chance of new fungal infection starting.",
+};
+
 export default function WeatherWidget() {
   const [place, setPlace] = useState("Surat");
   const [forecast, setForecast] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [openDay, setOpenDay] = useState(null);
 
   async function fetchWeather(e) {
     e?.preventDefault();
@@ -29,7 +37,10 @@ export default function WeatherWidget() {
 
   return (
     <div className="bg-white/60 border border-soil-300/40 rounded-card p-4">
-      <h3 className="font-display font-semibold text-moss-900 mb-3">Field weather</h3>
+      <h3 className="font-display font-semibold text-moss-900 mb-1">Field weather</h3>
+      <p className="text-xs text-soil-500 mb-3 leading-relaxed">
+        <Glossify text="Why check this: most leaf diseases here are fungal infections that spread fastest in warm, humid, rainy conditions. Checking the 5-day risk ahead lets you spray a fungicide before an outbreak starts, not after." />
+      </p>
       <form onSubmit={fetchWeather} className="flex gap-2 mb-3">
         <input
           value={place}
@@ -59,7 +70,12 @@ export default function WeatherWidget() {
           </div>
           <div className="grid grid-cols-5 gap-1.5">
             {forecast.daily.map((d) => (
-              <div key={d.date} className="text-center">
+              <button
+                key={d.date}
+                type="button"
+                onClick={() => setOpenDay(openDay === d.date ? null : d.date)}
+                className="text-center"
+              >
                 <div className="text-[11px] text-soil-500">
                   {new Date(d.date).toLocaleDateString(undefined, { weekday: "short" })}
                 </div>
@@ -67,11 +83,16 @@ export default function WeatherWidget() {
                 <div className={`text-[10px] rounded px-1 py-0.5 ${RISK_STYLES[d.fungalRisk]}`}>
                   {d.fungalRisk}
                 </div>
-              </div>
+              </button>
             ))}
           </div>
+          {openDay && (
+            <p className="text-[11px] text-soil-600 bg-soil-100/50 rounded-card px-3 py-2 mt-2 leading-relaxed">
+              {RISK_EXPLAINER[forecast.daily.find((d) => d.date === openDay)?.fungalRisk]}
+            </p>
+          )}
           <p className="text-[11px] text-soil-500 mt-2">
-            Risk reflects fungal disease spread likelihood based on rain and warmth.
+            Risk reflects fungal disease spread likelihood based on rain and warmth. Tap a day above for details.
           </p>
         </div>
       )}
