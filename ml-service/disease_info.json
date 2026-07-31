@@ -3,120 +3,329 @@
     "crop": "Apple",
     "disease": "Apple scab",
     "type": "fungal",
-    "medicine": "Apply a fungicide containing captan or myclobutanil at bud break and repeat every 7-10 days during wet spring weather.",
-    "fertilizer": "Balanced NPK (10-10-10) in early spring; avoid excess nitrogen, which encourages soft new growth that scab favors.",
-    "prevention": "Rake and destroy fallen leaves in autumn, prune for airflow, and choose scab-resistant varieties where possible."
+    "symptoms": "Olive-green to black velvety spots on the upper leaf surface, often with a feathery edge. Heavily infected leaves twist, turn yellow, and drop early in the season.",
+    "medicine": "Spray at bud break, before you can see any spots yet, and repeat every 7-10 days through wet spring weather. Once leaves are already spotted, switch to a systemic fungicide since contact sprays won't reverse existing lesions.",
+    "fertilizer": "Balanced NPK (10-10-10) in early spring only. Skip extra nitrogen later in the season - it pushes out soft new leaves that scab spores infect easily.",
+    "prevention": "Rake up and destroy fallen leaves every autumn (that's where the fungus overwinters), prune the canopy open for airflow, and plant scab-resistant varieties like Liberty or Enterprise if you're planting new trees.",
+    "products": [
+      {
+        "name": "Captan 50% WP (e.g. Captaf)",
+        "activeIngredient": "Captan",
+        "form": "Wettable powder, mixed with water and sprayed",
+        "icon": "powder",
+        "priceRangeINR": [180, 320],
+        "packSize": "500g"
+      },
+      {
+        "name": "Myclobutanil-based systemic fungicide",
+        "activeIngredient": "Myclobutanil",
+        "form": "Soluble concentrate, absorbed into leaf tissue",
+        "icon": "spray",
+        "priceRangeINR": [450, 700],
+        "packSize": "250ml"
+      }
+    ]
   },
   "Apple___Black_rot": {
     "crop": "Apple",
     "disease": "Black rot",
     "type": "fungal",
-    "medicine": "Apply captan or thiophanate-methyl fungicide sprays starting at pink bud stage through summer.",
-    "fertilizer": "Balanced NPK (10-10-10); avoid over-fertilizing with nitrogen late in the season.",
-    "prevention": "Remove mummified fruit and cankered wood, prune out dead branches, and sanitize pruning tools between cuts."
+    "symptoms": "Purple-bordered brown spots on leaves that expand into a target-like ring pattern, plus sunken black lesions and eventual mummification on the fruit itself.",
+    "medicine": "Start fungicide sprays at the pink bud stage and continue through summer, timing applications around rain since spores spread in wet, windy weather.",
+    "fertilizer": "Balanced NPK (10-10-10); go easy on nitrogen late in the season since it delays the tree hardening off before winter.",
+    "prevention": "Cut out cankered wood and remove mummified fruit still hanging on the tree - both are the main source of new infections each spring. Sanitize your pruning tools with rubbing alcohol between cuts.",
+    "products": [
+      {
+        "name": "Captan 50% WP (e.g. Captaf)",
+        "activeIngredient": "Captan",
+        "form": "Wettable powder, mixed with water and sprayed",
+        "icon": "powder",
+        "priceRangeINR": [180, 320],
+        "packSize": "500g"
+      },
+      {
+        "name": "Thiophanate-methyl systemic fungicide",
+        "activeIngredient": "Thiophanate-methyl",
+        "form": "Wettable powder, absorbed into plant tissue",
+        "icon": "powder",
+        "priceRangeINR": [300, 500],
+        "packSize": "250g"
+      }
+    ]
   },
   "Apple___healthy": {
     "crop": "Apple",
     "disease": "Healthy",
     "type": "none",
+    "symptoms": "Leaves are uniformly green with no spotting, curling, or discoloration.",
     "medicine": "No treatment needed.",
-    "fertilizer": "Balanced NPK (10-10-10) in early spring, plus compost or well-rotted manure annually.",
-    "prevention": "Maintain regular pruning, good airflow, and monitor monthly for early signs of pests or disease."
+    "fertilizer": "Balanced NPK (10-10-10) in early spring, plus a layer of compost or well-rotted manure once a year.",
+    "prevention": "Keep up with regular pruning for airflow and walk the orchard monthly to catch pests or early disease signs before they spread.",
+    "products": []
   },
   "Corn_(maize)___Common_rust_": {
     "crop": "Corn (maize)",
     "disease": "Common rust",
     "type": "fungal",
-    "medicine": "Apply a triazole or strobilurin fungicide if rust appears before tasseling and pressure is high.",
-    "fertilizer": "Adequate nitrogen (urea or ammonium nitrate split-applied) supports plant vigor and resistance.",
-    "prevention": "Plant rust-resistant hybrids and avoid dense planting that traps humidity in the canopy."
+    "symptoms": "Small, cinnamon-brown, powdery pustules scattered on both sides of the leaf - they'll rub off as orange dust on your fingers if you touch them.",
+    "medicine": "Spray a triazole or strobilurin fungicide if rust shows up before tasseling and pressure looks high; rust that appears later in the season, closer to grain fill, usually isn't worth treating.",
+    "fertilizer": "Split nitrogen application (part at planting, part as a side-dress) keeps plants vigorous enough to outgrow light rust pressure.",
+    "prevention": "Choose rust-resistant hybrids next season and avoid overly dense planting, which traps humid air in the canopy where rust spores thrive.",
+    "products": [
+      {
+        "name": "Propiconazole (triazole) fungicide",
+        "activeIngredient": "Propiconazole",
+        "form": "Emulsifiable concentrate, diluted and sprayed",
+        "icon": "spray",
+        "priceRangeINR": [400, 650],
+        "packSize": "250ml"
+      },
+      {
+        "name": "Azoxystrobin (strobilurin) fungicide",
+        "activeIngredient": "Azoxystrobin",
+        "form": "Suspension concentrate, diluted and sprayed",
+        "icon": "spray",
+        "priceRangeINR": [600, 900],
+        "packSize": "250ml"
+      }
+    ]
   },
   "Corn_(maize)___Northern_Leaf_Blight": {
     "crop": "Corn (maize)",
     "disease": "Northern leaf blight",
     "type": "fungal",
-    "medicine": "Apply a strobilurin or triazole fungicide at first sign of lesions, especially in humid conditions.",
-    "fertilizer": "Balanced nitrogen application; avoid nitrogen deficiency, which weakens leaf tissue.",
-    "prevention": "Rotate crops away from corn for a year, till under infected residue, and use resistant hybrids."
+    "symptoms": "Long, narrow, cigar-shaped grey-green lesions running parallel to the leaf veins, usually starting on the lower leaves and moving upward.",
+    "medicine": "Apply a strobilurin or triazole fungicide as soon as lesions appear, especially if humid weather is forecast - the disease spreads fastest leaf-to-leaf in wet canopies.",
+    "fertilizer": "Keep nitrogen levels adequate; nitrogen-starved plants have weaker leaf tissue and show more severe lesions.",
+    "prevention": "Rotate out of corn for at least one season, till infected residue into the soil so it breaks down over winter, and pick resistant hybrids where available.",
+    "products": [
+      {
+        "name": "Azoxystrobin (strobilurin) fungicide",
+        "activeIngredient": "Azoxystrobin",
+        "form": "Suspension concentrate, diluted and sprayed",
+        "icon": "spray",
+        "priceRangeINR": [600, 900],
+        "packSize": "250ml"
+      },
+      {
+        "name": "Tebuconazole (triazole) fungicide",
+        "activeIngredient": "Tebuconazole",
+        "form": "Emulsifiable concentrate, diluted and sprayed",
+        "icon": "spray",
+        "priceRangeINR": [350, 550],
+        "packSize": "250ml"
+      }
+    ]
   },
   "Corn_(maize)___healthy": {
     "crop": "Corn (maize)",
     "disease": "Healthy",
     "type": "none",
+    "symptoms": "Leaves are a solid, even green with no lesions, streaking, or rust pustules.",
     "medicine": "No treatment needed.",
-    "fertilizer": "Split nitrogen application (at planting and at V6 stage) plus phosphorus and potassium per soil test.",
-    "prevention": "Rotate crops annually and scout weekly during the growing season."
+    "fertilizer": "Split nitrogen application (at planting and again at the V6 growth stage), plus phosphorus and potassium based on a soil test.",
+    "prevention": "Rotate crops every year and walk the field weekly during the growing season to catch anything early.",
+    "products": []
   },
   "Potato___Early_blight": {
     "crop": "Potato",
     "disease": "Early blight",
     "type": "fungal",
-    "medicine": "Apply chlorothalonil or a copper-based fungicide every 7-10 days once lesions appear.",
-    "fertilizer": "Balanced NPK with adequate potassium; avoid nitrogen deficiency, which increases susceptibility.",
-    "prevention": "Rotate with non-solanaceous crops, stake plants for airflow, and avoid overhead irrigation."
+    "symptoms": "Dark brown spots with visible concentric rings (like a target), starting on the older, lower leaves first and working upward as the season goes on.",
+    "medicine": "Spray chlorothalonil every 7-10 days once you spot the first rings; a copper-based product also works but usually needs more frequent reapplication after rain.",
+    "fertilizer": "Balanced NPK with good potassium levels - potassium-deficient plants are noticeably more susceptible to early blight.",
+    "prevention": "Rotate away from tomatoes and other nightshades for at least two seasons, stake or hill plants for airflow, and switch to drip irrigation instead of overhead watering.",
+    "products": [
+      {
+        "name": "Chlorothalonil fungicide (e.g. Kavach)",
+        "activeIngredient": "Chlorothalonil",
+        "form": "Suspension concentrate, diluted and sprayed",
+        "icon": "spray",
+        "priceRangeINR": [250, 400],
+        "packSize": "250ml"
+      },
+      {
+        "name": "Copper oxychloride (e.g. Blitox-50)",
+        "activeIngredient": "Copper oxychloride",
+        "form": "Wettable powder, mixed with water and sprayed",
+        "icon": "powder",
+        "priceRangeINR": [150, 280],
+        "packSize": "500g"
+      }
+    ]
   },
   "Potato___Late_blight": {
     "crop": "Potato",
     "disease": "Late blight",
     "type": "fungal (oomycete)",
-    "medicine": "Apply a fungicide containing chlorothalonil or copper immediately; late blight spreads fast in cool, wet weather.",
-    "fertilizer": "Balanced NPK; avoid excess nitrogen which produces dense, humid foliage.",
-    "prevention": "Destroy infected plants immediately, avoid overhead watering, and plant certified disease-free seed potatoes."
+    "symptoms": "Water-soaked, irregularly shaped grey-green patches that turn brown and papery within days, often with a faint white fuzzy mold visible on the underside in humid mornings.",
+    "medicine": "Spray immediately - this one moves fast. Chlorothalonil or copper-based fungicides both work, but timing matters more than the choice between them once cool, wet weather sets in.",
+    "fertilizer": "Balanced NPK; avoid heavy nitrogen, which produces dense, humid foliage that late blight spreads through easily.",
+    "prevention": "Pull and destroy infected plants right away rather than waiting, switch off overhead watering entirely, and only plant certified disease-free seed potatoes next season.",
+    "products": [
+      {
+        "name": "Chlorothalonil fungicide (e.g. Kavach)",
+        "activeIngredient": "Chlorothalonil",
+        "form": "Suspension concentrate, diluted and sprayed",
+        "icon": "spray",
+        "priceRangeINR": [250, 400],
+        "packSize": "250ml"
+      },
+      {
+        "name": "Metalaxyl + Mancozeb combo (e.g. Ridomil Gold)",
+        "activeIngredient": "Metalaxyl-M + Mancozeb",
+        "form": "Wettable granules, mixed with water and sprayed",
+        "icon": "granule",
+        "priceRangeINR": [500, 750],
+        "packSize": "500g"
+      }
+    ]
   },
   "Potato___healthy": {
     "crop": "Potato",
     "disease": "Healthy",
     "type": "none",
+    "symptoms": "Foliage is even green with no spotting, wilting, or fuzzy growth on the undersides of leaves.",
     "medicine": "No treatment needed.",
-    "fertilizer": "Balanced NPK (e.g. 10-20-20) at planting, with a nitrogen side-dress at hilling.",
-    "prevention": "Rotate crops every 2-3 years and hill soil around stems to reduce tuber exposure."
+    "fertilizer": "Balanced NPK (e.g. 10-20-20) at planting, with a nitrogen side-dress when you hill the plants.",
+    "prevention": "Rotate crops every 2-3 years and hill soil up around the stems regularly to keep developing tubers covered.",
+    "products": []
   },
   "Tomato___Bacterial_spot": {
     "crop": "Tomato",
     "disease": "Bacterial spot",
     "type": "bacterial",
-    "medicine": "Apply copper-based bactericide sprays; antibiotics are not effective and are not recommended.",
-    "fertilizer": "Balanced NPK; avoid excess nitrogen, which produces soft tissue more prone to infection.",
-    "prevention": "Use disease-free seed/transplants, avoid overhead watering, and rotate crops for 2 years."
+    "symptoms": "Small, greasy-looking dark brown spots with a yellow halo, often with a rough or scabby feel - this is bacterial, not fungal, so the spots stay smaller and more numerous rather than expanding into big blotches.",
+    "medicine": "Copper-based bactericide sprays are the main option here. Antibiotics aren't effective against this bacteria and shouldn't be used.",
+    "fertilizer": "Balanced NPK; avoid excess nitrogen, which produces soft, easily-infected tissue.",
+    "prevention": "Start with certified disease-free seed or transplants, switch to base watering instead of overhead, and rotate out of tomatoes/peppers for two years.",
+    "products": [
+      {
+        "name": "Copper hydroxide bactericide (e.g. Kocide)",
+        "activeIngredient": "Copper hydroxide",
+        "form": "Wettable powder, mixed with water and sprayed",
+        "icon": "powder",
+        "priceRangeINR": [300, 480],
+        "packSize": "250g"
+      }
+    ]
   },
   "Tomato___Early_blight": {
     "crop": "Tomato",
     "disease": "Early blight",
     "type": "fungal",
-    "medicine": "Apply chlorothalonil or copper-based fungicide every 7-10 days starting at first symptoms.",
-    "fertilizer": "Balanced NPK with adequate potassium to strengthen plant tissue.",
-    "prevention": "Mulch to prevent soil splash onto lower leaves, stake plants, and remove infected lower leaves."
+    "symptoms": "Brown spots with clear concentric rings on the older, lower leaves, which often yellow around the spot and drop off first before the disease climbs higher up the plant.",
+    "medicine": "Chlorothalonil works well applied every 7-10 days starting right when you see the first ring-spotted leaf; don't wait for it to spread further up the plant.",
+    "fertilizer": "Balanced NPK with adequate potassium - this measurably strengthens leaf tissue against early blight.",
+    "prevention": "Mulch under the plants so soil doesn't splash up onto lower leaves during rain or watering, stake plants up off the ground, and pinch off infected lower leaves as soon as you spot them.",
+    "products": [
+      {
+        "name": "Chlorothalonil fungicide (e.g. Kavach)",
+        "activeIngredient": "Chlorothalonil",
+        "form": "Suspension concentrate, diluted and sprayed",
+        "icon": "spray",
+        "priceRangeINR": [250, 400],
+        "packSize": "250ml"
+      },
+      {
+        "name": "Mancozeb (e.g. Indofil M-45)",
+        "activeIngredient": "Mancozeb",
+        "form": "Wettable powder, mixed with water and sprayed",
+        "icon": "powder",
+        "priceRangeINR": [150, 260],
+        "packSize": "500g"
+      }
+    ]
   },
   "Tomato___Late_blight": {
     "crop": "Tomato",
     "disease": "Late blight",
     "type": "fungal (oomycete)",
-    "medicine": "Apply chlorothalonil or copper fungicide immediately and remove infected plants to stop spread.",
-    "fertilizer": "Balanced NPK; avoid excess nitrogen and overcrowded, humid canopies.",
-    "prevention": "Avoid overhead irrigation, ensure good spacing for airflow, and destroy volunteer potato/tomato plants nearby."
+    "symptoms": "Large, irregular water-soaked patches that turn brown almost overnight, frequently with a pale fuzzy mold ring on the underside of the leaf during cool, damp mornings. This one moves noticeably faster than early blight.",
+    "medicine": "Treat immediately with chlorothalonil or a copper fungicide, and pull out badly infected plants rather than trying to save them - a few sacrificed plants can save the rest of the row.",
+    "fertilizer": "Balanced NPK; avoid excess nitrogen and crowded, humid canopies that let the disease jump between plants.",
+    "prevention": "Cut out overhead irrigation completely, space plants further apart for airflow, and remove any volunteer potato or tomato plants growing nearby - they can carry the disease between seasons.",
+    "products": [
+      {
+        "name": "Chlorothalonil fungicide (e.g. Kavach)",
+        "activeIngredient": "Chlorothalonil",
+        "form": "Suspension concentrate, diluted and sprayed",
+        "icon": "spray",
+        "priceRangeINR": [250, 400],
+        "packSize": "250ml"
+      },
+      {
+        "name": "Metalaxyl + Mancozeb combo (e.g. Ridomil Gold)",
+        "activeIngredient": "Metalaxyl-M + Mancozeb",
+        "form": "Wettable granules, mixed with water and sprayed",
+        "icon": "granule",
+        "priceRangeINR": [500, 750],
+        "packSize": "500g"
+      }
+    ]
   },
   "Tomato___Leaf_Mold": {
     "crop": "Tomato",
     "disease": "Leaf mold",
     "type": "fungal",
-    "medicine": "Apply chlorothalonil or a copper-based fungicide, focusing on undersides of leaves.",
-    "fertilizer": "Balanced NPK; avoid excess nitrogen and dense canopies that trap humidity.",
-    "prevention": "Improve greenhouse or field ventilation, reduce leaf wetness duration, and space plants for airflow."
+    "symptoms": "Pale yellow patches on the top of the leaf paired with a fuzzy olive-green to grey mold growing on the underside directly beneath - flip the leaf over to confirm before treating.",
+    "medicine": "Chlorothalonil or a copper-based fungicide works, but focus your spray on the undersides of leaves since that's where the mold is actually growing.",
+    "fertilizer": "Balanced NPK; avoid excess nitrogen and dense canopies that trap the humidity this fungus needs.",
+    "prevention": "This one is almost entirely about humidity - improve greenhouse or row ventilation, space plants further apart, and avoid watering late in the day so leaves aren't damp overnight.",
+    "products": [
+      {
+        "name": "Chlorothalonil fungicide (e.g. Kavach)",
+        "activeIngredient": "Chlorothalonil",
+        "form": "Suspension concentrate, diluted and sprayed",
+        "icon": "spray",
+        "priceRangeINR": [250, 400],
+        "packSize": "250ml"
+      },
+      {
+        "name": "Copper oxychloride (e.g. Blitox-50)",
+        "activeIngredient": "Copper oxychloride",
+        "form": "Wettable powder, mixed with water and sprayed",
+        "icon": "powder",
+        "priceRangeINR": [150, 280],
+        "packSize": "500g"
+      }
+    ]
   },
   "Tomato___Septoria_leaf_spot": {
     "crop": "Tomato",
     "disease": "Septoria leaf spot",
     "type": "fungal",
-    "medicine": "Apply chlorothalonil or copper-based fungicide every 7-10 days once spots appear.",
-    "fertilizer": "Balanced NPK; adequate potassium supports leaf resilience.",
-    "prevention": "Remove infected lower leaves, mulch to prevent soil splash, and rotate crops for 1-2 years."
+    "symptoms": "Many small, circular spots with dark edges and pale grey centers, often dotted with tiny black specks in the middle - noticeably smaller and more numerous than early blight's spots, and without the ringed pattern.",
+    "medicine": "Chlorothalonil or a copper-based fungicide every 7-10 days once spots appear; because spots are small and spread fast, don't wait to start.",
+    "fertilizer": "Balanced NPK; adequate potassium helps leaves resist ongoing infection.",
+    "prevention": "Remove infected lower leaves as soon as you spot them, mulch to stop soil splash, and rotate out of tomatoes for 1-2 seasons since the fungus survives in old plant debris.",
+    "products": [
+      {
+        "name": "Chlorothalonil fungicide (e.g. Kavach)",
+        "activeIngredient": "Chlorothalonil",
+        "form": "Suspension concentrate, diluted and sprayed",
+        "icon": "spray",
+        "priceRangeINR": [250, 400],
+        "packSize": "250ml"
+      },
+      {
+        "name": "Mancozeb (e.g. Indofil M-45)",
+        "activeIngredient": "Mancozeb",
+        "form": "Wettable powder, mixed with water and sprayed",
+        "icon": "powder",
+        "priceRangeINR": [150, 260],
+        "packSize": "500g"
+      }
+    ]
   },
   "Tomato___healthy": {
     "crop": "Tomato",
     "disease": "Healthy",
     "type": "none",
+    "symptoms": "Leaves are a consistent green with no spotting, yellowing, or fuzzy growth underneath.",
     "medicine": "No treatment needed.",
-    "fertilizer": "Balanced NPK (e.g. 10-10-10) at planting with a nitrogen boost early, then phosphorus/potassium as fruit sets.",
-    "prevention": "Stake or cage plants, water at the base, and scout weekly for early signs of pests or disease."
+    "fertilizer": "Balanced NPK (e.g. 10-10-10) at planting, then shift toward phosphorus and potassium once fruit starts setting.",
+    "prevention": "Stake or cage plants, always water at the base, and scout weekly so you catch anything early.",
+    "products": []
   }
 }

@@ -79,9 +79,11 @@ async def predict(file: UploadFile = File(...)):
         "crop": info.get("crop", "Unknown"),
         "disease": info.get("disease", predicted_label),
         "disease_type": info.get("type", "unknown"),
+        "symptoms": info.get("symptoms", ""),
         "medicine": info.get("medicine", ""),
         "fertilizer": info.get("fertilizer", ""),
         "prevention": info.get("prevention", ""),
+        "products": info.get("products", []),
         "top5": top5,
         "supported_crops": sorted({v["crop"] for v in DISEASE_INFO.values()}),
     }
